@@ -202,8 +202,11 @@ class OnlineBankStatementProviderEnablebanking(models.Model):
             # a slight miscalculation in overdue interest fee
             value_date = booking_date
 
-        partner_name = transaction.get("creditor") and transaction.get("creditor").get(
-            "name"
+        # Determine the counterparty (creditor or debtor) and extract the partner name
+        counterparty = transaction.get("creditor") or transaction.get("debtor")
+        partner_name = counterparty and counterparty.get("name")
+        counterparty_account = transaction.get("creditor_account") or transaction.get(
+            "debtor_account"
         )
 
         ref = transaction.get("reference_number") and transaction.get(
@@ -219,8 +222,7 @@ class OnlineBankStatementProviderEnablebanking(models.Model):
             "unique_import_id": transaction.get("entry_reference"),
             "amount": float(transaction.get("transaction_amount").get("amount"))
             * multiplier,  # TODO: currency
-            "account_number": transaction.get("creditor_account")
-            and transaction.get("creditor_account").get("name"),
+            "account_number": counterparty_account and counterparty_account.get("name"),
             "partner_name": partner_name,
             "narration": partner_name,
         }

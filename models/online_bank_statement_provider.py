@@ -159,7 +159,7 @@ class OnlineBankStatementProviderEnablebanking(models.Model):
                     redirect_url_html,
                 )
                 if tilisy.tilisy_user_id and not tilisy.tilisy_user_notified:
-                    partner_id = tilisy.partner_id
+                    partner_id = tilisy.tilisy_user_id.partner_id
                     subtype_id = self.env.ref("mail.mt_comment")
                     partner_id.message_post(
                         body=msg,

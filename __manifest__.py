@@ -21,7 +21,7 @@
 {
     "name": "Online Bank Statements: EnableBanking/Tilisy.com",
     "summary": "Fetch bank account statements via EnableBanking/Tilisy.com",
-    "version": "17.0.1.1.1",
+    "version": "17.0.1.1.2",
     "category": "Invoicing",
     "website": "https://github.com/tawasta/account_bank_statement_import_tilisy",
     "author": "RockIT, Futural",
